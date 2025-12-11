@@ -15,7 +15,7 @@ class Task:
         return f"{self.title} [{status}]"
 
 
-class ToDoList:                       # renamed class to conventional style
+class ToDoList:                      
     def __init__(self):
         self.tasks = []
 
@@ -32,7 +32,7 @@ class ToDoList:                       # renamed class to conventional style
         if grouped:
             print("\nPENDING TASKS:")
             for i, t in enumerate(self.tasks, start=1):
-                if not t.completed:            # use 'completed' attribute
+                if not t.completed:            
                     print(f"{i}. {t}")
 
             print("\nDONE TASKS:")
@@ -46,11 +46,11 @@ class ToDoList:                       # renamed class to conventional style
         return True
 
     def mark_task_done(self):
-        if not self.view_tasks():               # call the function!
+        if not self.view_tasks():             
             return
         try:
             num = int(input("Which task to mark as done? "))
-            self.tasks[num - 1].mark_completed()   # call the method correctly
+            self.tasks[num - 1].mark_completed() 
             print(f"Task '{self.tasks[num - 1].title}' is now marked as done!!")
         except (ValueError, IndexError):
             print("Invalid input!")
